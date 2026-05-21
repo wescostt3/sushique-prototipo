@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sushique | Widgets Android</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F0E8;
+      --surface: #FFF8EF;
+      --caramel: #B8946A;
+      --wine: #7A0019;
+      --brown: #6B4A35;
+      --fg: #2B2522;
+      --muted: #76685E;
+      --border: rgba(107, 74, 53, .18);
+      --display: "Cormorant Garamond", Georgia, serif;
+      --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --script: "Parisienne", cursive;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--fg);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(122,0,25,.10), transparent 26rem),
+        radial-gradient(circle at 82% 16%, rgba(184,148,106,.25), transparent 30rem),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1120px, calc(100% - 28px)); margin: 0 auto; padding: 42px 0 70px; }
+    .top { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 48px; }
+    .brand { font-family: var(--script); color: var(--wine); font-size: 3rem; line-height: 1; }
+    .back { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,248,239,.72); font-weight: 800; color: var(--wine); }
+    h1, h2, h3 { margin: 0; font-family: var(--display); line-height: .98; font-weight: 600; }
+    h1 { font-size: clamp(3.2rem, 7vw, 6.4rem); max-width: 780px; }
+    h2 { font-size: 2.15rem; }
+    p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .intro { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: end; margin-bottom: 42px; }
+    .intro p { font-size: 1.08rem; }
+    .widgets { display: grid; grid-template-columns: .86fr 1.14fr; gap: 28px; align-items: start; }
+    .surface {
+      min-height: 760px;
+      border-radius: 42px;
+      border: 10px solid #1C1715;
+      background:
+        linear-gradient(180deg, rgba(43,37,34,.12), rgba(43,37,34,.42)),
+        url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1100&q=82") center / cover;
+      box-shadow: 0 28px 70px rgba(43,37,34,.22);
+      padding: 34px 22px;
+      display: grid;
+      align-content: start;
+      gap: 18px;
+    }
+    .clock { color: #fff; font-size: 4.5rem; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+    .date { color: rgba(255,255,255,.78); font-weight: 800; margin-bottom: 12px; }
+    .widget {
+      border-radius: 30px;
+      padding: 22px;
+      background: rgba(255,248,239,.88);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.16);
+      overflow: hidden;
+      position: relative;
+    }
+    .wave {
+      position: absolute;
+      inset: 0;
+      opacity: .16;
+      background-image:
+        radial-gradient(ellipse at 50% 100%, transparent 39%, rgba(122,0,25,.32) 40%, rgba(122,0,25,.32) 43%, transparent 44%),
+        radial-gradient(ellipse at 50% 0%, transparent 39%, rgba(122,0,25,.18) 40%, rgba(122,0,25,.18) 43%, transparent 44%);
+      background-size: 72px 36px;
+      pointer-events: none;
+    }
+    .widget > * { position: relative; }
+    .widget.brand-card { background: rgba(122,0,25,.92); color: #fff; }
+    .widget.brand-card p { color: rgba(255,255,255,.78); }
+    .widget .script { font-family: var(--script); font-size: 2.45rem; line-height: 1; margin-bottom: 8px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .quick {
+      min-height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--wine);
+      color: #fff;
+      font-weight: 900;
+      font-size: .88rem;
+    }
+    .program { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+    .program time { color: var(--wine); font-weight: 900; }
+    .small-widget {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .small-widget img { width: 76px; height: 76px; border-radius: 22px; object-fit: cover; }
+    .specs { display: grid; gap: 18px; }
+    .spec-card {
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: rgba(255,248,239,.84);
+      padding: 24px;
+    }
+    .spec-card h2 { margin-bottom: 10px; }
+    .spec-card ul { margin: 14px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.7; }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--wine);
+      color: #fff;
+      font-weight: 900;
+      margin-top: 14px;
+    }
+    @media (max-width: 940px) { .intro, .widgets { grid-template-columns: 1fr; } .surface { width: min(100%, 430px); margin: 0 auto; } }
+    @media (max-width: 520px) { .page { width: min(100% - 20px, 1120px); padding-top: 24px; } .top { margin-bottom: 28px; } .back { display: none; } .surface { min-height: 700px; border-width: 6px; border-radius: 34px; padding: 26px 16px; } .clock { font-size: 3.6rem; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <a class="brand" href="landing.html">Sushique</a>
+      <a class="back" href="index.html">Voltar ao início</a>
+    </div>
+    <section class="intro">
+      <h1>Atalhos Android para pedido rápido e programação.</h1>
+      <p>Widgets externos com estética da marca, ações diretas e informação útil sem abrir o app: pedir favoritos, reservar Live Sax e acompanhar o destaque do dia.</p>
+    </section>
+    <section class="widgets">
+      <div class="surface" aria-label="Tela inicial Android com widgets Sushique">
+        <div>
+          <div class="clock">19:00</div>
+          <div class="date">Quinta-feira, Live Sax hoje</div>
+        </div>
+        <article class="widget brand-card">
+          <div class="wave"></div>
+          <div class="script">Sushique</div>
+          <h2>Peça seus favoritos</h2>
+          <p>Combo Fresh, Poke Sushique ou reserva de mesa em um toque.</p>
+          <div class="quick-grid"><a class="quick" href="mobile-android.html#pedido">Pedir</a><a class="quick" href="mobile-android.html#reserva">Reservar</a></div>
+        </article>
+        <article class="widget">
+          <div class="wave"></div>
+          <div class="program">
+            <div><h2>Live Sax</h2><p>Jantar com música ao vivo e ambiente intimista.</p></div>
+            <time>19h</time>
+          </div>
+          <a class="button" href="mobile-android.html#reserva">Confirmar mesa</a>
+        </article>
+        <article class="widget small-widget">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=280&q=80" alt="Poke Sushique">
+          <div><h2>Poke Sushique</h2><p>Favorito de hoje. Toque para repetir pedido.</p></div>
+        </article>
+      </div>
+      <div class="specs">
+        <article class="spec-card">
+          <h2>Widget de pedido rápido</h2>
+          <p>Entrada direta para WhatsApp ou carrinho Android com pratos favoritos e CTA visível.</p>
+          <ul>
+            <li>Tamanho grande: marca, prato em destaque e duas ações.</li>
+            <li>Tamanho médio: foto do item e ação de repetir pedido.</li>
+            <li>Visual em bordô e off-white para manter contraste e elegância.</li>
+          </ul>
+        </article>
+        <article class="spec-card">
+          <h2>Widget de programação</h2>
+          <p>Superfície focada em reserva para eventos, com horário, benefício e ação imediata.</p>
+          <ul>
+            <li>Live Sax em destaque na quinta-feira às 19h.</li>
+            <li>CTA de confirmação conectado à tela Android de reserva.</li>
+            <li>Padrão seigaiha em baixa opacidade para identidade sem ruído.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

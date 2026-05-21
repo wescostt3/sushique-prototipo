@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sushique | Sushi fresco, leve e cheio de sabor</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F0E8;
+      --surface: #FFF8EF;
+      --surface-strong: #FFFFFF;
+      --caramel: #B8946A;
+      --wine: #7A0019;
+      --brown: #6B4A35;
+      --fg: #2B2522;
+      --muted: #76685E;
+      --border: rgba(107, 74, 53, .18);
+      --success: #2F7D4E;
+      --shadow: 0 22px 60px rgba(43, 37, 34, .11);
+      --display: "Cormorant Garamond", Georgia, serif;
+      --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --script: "Parisienne", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--fg);
+      font-family: var(--body);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 88% 3%, rgba(184,148,106,.22), transparent 34rem),
+        radial-gradient(circle at 12% 28%, rgba(122,0,25,.08), transparent 25rem),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; position: relative; }
+    .wave {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .30;
+      background-image:
+        radial-gradient(ellipse at 50% 100%, transparent 39%, rgba(122,0,25,.18) 40%, rgba(122,0,25,.18) 43%, transparent 44%),
+        radial-gradient(ellipse at 50% 0%, transparent 39%, rgba(122,0,25,.10) 40%, rgba(122,0,25,.10) 43%, transparent 44%);
+      background-size: 92px 46px;
+      mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245,240,232,.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { font-family: var(--script); font-size: clamp(2rem, 4vw, 3rem); color: var(--wine); line-height: 1; }
+    .nav-links { display: flex; gap: clamp(14px, 2.5vw, 30px); align-items: center; color: var(--brown); font-size: .88rem; font-weight: 700; }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font: 800 .92rem var(--body);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--wine); color: #fff; }
+    .button.secondary { background: rgba(255,248,239,.72); border-color: rgba(122,0,25,.25); color: var(--wine); }
+    .button.light { background: #fff; color: var(--wine); }
+    .mobile-menu { display: none; border: 0; background: transparent; color: var(--wine); font-size: 1.8rem; }
+    main { overflow: hidden; }
+    section { position: relative; padding: clamp(72px, 9vw, 128px) 0; }
+    .hero { min-height: calc(100vh - 76px); display: grid; align-items: center; padding: clamp(42px, 8vw, 88px) 0; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr); gap: clamp(34px, 6vw, 78px); align-items: center; }
+    .kicker { margin: 0 0 16px; color: var(--wine); font-weight: 900; text-transform: uppercase; letter-spacing: .18em; font-size: .74rem; }
+    h1, h2, h3 { margin: 0; font-family: var(--display); letter-spacing: 0; line-height: .96; font-weight: 600; }
+    h1 { font-size: clamp(3.8rem, 8.5vw, 7.8rem); max-width: 760px; }
+    h2 { font-size: clamp(2.55rem, 5vw, 4.85rem); }
+    h3 { font-size: clamp(1.6rem, 2.7vw, 2.35rem); }
+    p { margin: 0; color: var(--muted); line-height: 1.72; }
+    .lead { max-width: 620px; margin-top: 24px; font-size: clamp(1.02rem, 1.8vw, 1.22rem); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+    .hero-photo {
+      min-height: 650px;
+      border-radius: 34px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(180deg, rgba(43,37,34,0) 48%, rgba(43,37,34,.42)),
+        url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1400&q=84") center / cover;
+    }
+    .hero-photo::before { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(255,248,239,.60); border-radius: 26px; }
+    .hero-badge {
+      position: absolute;
+      right: 26px;
+      top: 26px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255,248,239,.86);
+      color: var(--wine);
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(43,37,34,.14);
+    }
+    .hero-caption { position: absolute; left: 28px; right: 28px; bottom: 28px; color: #fff; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; }
+    .hero-caption strong { display: block; font-family: var(--display); font-size: 2.2rem; font-weight: 600; }
+    .hero-caption span { color: rgba(255,255,255,.78); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
+    .section-head p { max-width: 640px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .dish-card { border: 1px solid var(--border); border-radius: 26px; overflow: hidden; background: rgba(255,248,239,.86); box-shadow: 0 16px 42px rgba(43,37,34,.07); }
+    .dish-card img { display: block; width: 100%; height: 220px; object-fit: cover; }
+    .dish-body { padding: 22px; }
+    .dish-card h3 { font-size: 1.86rem; margin-bottom: 8px; }
+    .dish-card p { min-height: 74px; }
+    .dish-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+    .price { color: var(--wine); font-weight: 900; }
+    .add { border: 0; background: transparent; color: var(--wine); font: 900 .88rem var(--body); cursor: pointer; padding: 0; }
+    .promo { border-radius: 36px; background: var(--wine); color: #fff; padding: clamp(30px, 5vw, 60px); display: grid; grid-template-columns: 1fr .88fr; gap: 42px; align-items: center; overflow: hidden; box-shadow: var(--shadow); }
+    .promo .kicker { color: var(--caramel); }
+    .promo p { color: rgba(255,255,255,.78); }
+    .promo img, .event-photo, .delivery-photo { width: 100%; object-fit: cover; border-radius: 28px; box-shadow: 0 18px 48px rgba(0,0,0,.18); }
+    .promo img { height: 430px; }
+    .event { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 70px); align-items: center; }
+    .event-photo { height: 560px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 32px; }
+    .chip { padding: 10px 14px; border: 1px solid rgba(122,0,25,.18); border-radius: 999px; color: var(--brown); background: rgba(255,248,239,.74); font-size: .9rem; font-weight: 800; }
+    .menu-layout { display: grid; grid-template-columns: 300px 1fr; gap: 26px; }
+    .category-list, .menu-panel, .experience-card, .reserve-card { background: rgba(255,248,239,.86); border: 1px solid var(--border); border-radius: 26px; }
+    .category-list { padding: 14px; display: grid; gap: 8px; align-content: start; }
+    .category-btn { border: 0; border-radius: 18px; padding: 16px 18px; text-align: left; background: transparent; color: var(--brown); font: 800 1rem var(--body); cursor: pointer; }
+    .category-btn.active { background: var(--wine); color: #fff; }
+    .menu-panel { padding: clamp(20px, 4vw, 34px); }
+    .menu-row { display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .menu-row:last-child { border-bottom: 0; }
+    .menu-row strong { display: block; font-family: var(--display); font-size: 1.72rem; font-weight: 600; }
+    .menu-row b { color: var(--wine); font-variant-numeric: tabular-nums; }
+    .best { color: var(--success); font-size: .78rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+    .delivery { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(30px, 6vw, 70px); align-items: center; }
+    .delivery-photo { height: 520px; }
+    .experience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .experience-card { padding: 28px; }
+    .experience-card h3 { font-size: 1.82rem; margin-bottom: 10px; }
+    .reserve-card { margin-top: 34px; padding: 24px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+    .reserve-card strong { font-family: var(--display); font-size: 1.9rem; font-weight: 600; }
+    footer { background: #2A1713; color: #fff; padding: 74px 0 36px; position: relative; overflow: hidden; }
+    footer p, footer a { color: rgba(255,255,255,.72); }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 36px; position: relative; }
+    .footer-brand { font-family: var(--script); font-size: 3.5rem; line-height: 1; }
+    .footer-col { display: grid; gap: 12px; align-content: start; }
+    .footer-col strong { color: #fff; margin-bottom: 8px; }
+    .whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 62px; height: 62px; border-radius: 50%; background: #1FAF61; color: #fff; display: grid; place-items: center; font-weight: 900; box-shadow: 0 16px 34px rgba(31,175,97,.30); }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 24px); background: var(--fg); color: #fff; padding: 14px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 80; font-weight: 800; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1010px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 76px;
+        display: grid;
+        gap: 0;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        background: rgba(255,248,239,.96);
+        box-shadow: 0 18px 42px rgba(43,37,34,.14);
+      }
+      .nav-links.open a {
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        border-radius: 14px;
+      }
+      .nav-links.open a:hover { background: rgba(122,0,25,.08); }
+      .mobile-menu { display: block; }
+      .hero-grid, .promo, .event, .menu-layout, .delivery { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-photo, .event-photo, .delivery-photo { height: 440px; min-height: 440px; }
+      .cards, .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 24px, 1180px); }
+      .nav { min-height: 68px; }
+      .brand { font-size: 2.2rem; }
+      .button { width: 100%; }
+      .nav > .button { display: none; }
+      .actions { width: 100%; }
+      .section-head { display: grid; }
+      .cards, .experience-grid, .footer-grid { grid-template-columns: 1fr; }
+      .dish-card img { height: 190px; }
+      .promo img, .hero-photo, .event-photo, .delivery-photo { height: 360px; min-height: 360px; }
+      .hero-caption { grid-template-columns: 1fr; }
+      .hero-caption .button { width: auto; justify-self: start; }
+      .category-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-btn { text-align: center; padding: 13px; font-size: .86rem; }
+      .reserve-card { grid-template-columns: 1fr; }
+      .whatsapp { width: 56px; height: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio">Sushique</a>
+      <div class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#fresquinhos">Fresquinhos</a>
+        <a href="#programacao">Programação</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a class="button primary" href="#programacao">Reservar mesa</a>
+      <button class="mobile-menu" aria-label="Abrir navegação">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wave"></div>
+      <div class="shell hero-grid">
+        <div>
+          <p class="kicker">Culinária japonesa artesanal</p>
+          <h1>Sushi fresco, leve e cheio de sabor.</h1>
+          <p class="lead">Experimente combinações artesanais preparadas na hora com ingredientes selecionados e o toque sofisticado da Sushique.</p>
+          <div class="actions">
+            <a class="button primary" href="#cardapio">Ver cardápio</a>
+            <a class="button secondary" href="https://wa.me/5500000000000">Pedir pelo WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-photo" role="img" aria-label="Prato de sushi fresco em destaque">
+          <div class="hero-badge">Feito na hora</div>
+          <div class="hero-caption">
+            <div>
+              <strong>Combinado Sushique</strong>
+              <span>Salmão, arroz japonês, cream cheese e finalização delicada.</span>
+            </div>
+            <a class="button light" href="#delivery">Pedir agora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fresquinhos">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Fresquinhos</p>
+            <h2>Fresquinhos todos os dias</h2>
+          </div>
+          <p>Nossos pratos são montados na hora com arroz japonês, cream cheese, salmão, manga, cebola roxa, castanhas e ingredientes selecionados para uma experiência leve e saborosa.</p>
+        </div>
+        <div class="cards">
+          <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80" alt="Poke de salmão com vegetais frescos">
+            <div class="dish-body">
+              <h3>Poke de Salmão</h3>
+              <p>Salmão, manga, arroz japonês, cebola roxa, castanhas e molho da casa.</p>
+              <div class="dish-meta"><span class="price">R$ 39,90</span><button class="add">Adicionar ao pedido</button></div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80" alt="Combinado de sushi em prato elegante">
+            <div class="dish-body">
+              <h3>Combinado Sushique</h3>
+              <p>Niguiris, uramakis e hossomakis com seleção de salmão fresco.</p>
+              <div class="dish-meta"><span class="price">R$ 59,90</span><button class="add">Adicionar ao pedido</button></div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80" alt="Sashimi de salmão fatiado">
+            <div class="dish-body">
+              <h3>Sashimi Especial</h3>
+              <p>Fatias delicadas de salmão com finalização cítrica e wasabi.</p>
+              <div class="dish-meta"><span class="price">R$ 42,90</span><button class="add">Adicionar ao pedido</button></div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1562158070-57a4e1a3e363?auto=format&fit=crop&w=900&q=80" alt="Hot roll crocante">
+            <div class="dish-body">
+              <h3>Hot Roll Crocante</h3>
+              <p>Empanado leve, cream cheese, salmão e molho tarê artesanal.</p>
+              <div class="dish-meta"><span class="price">R$ 34,90</span><button class="add">Adicionar ao pedido</button></div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=900&q=80" alt="Temaki fresco">
+            <div class="dish-body">
+              <h3>Temaki Fresh</h3>
+              <p>Alga crocante, salmão, cebolinha, arroz japonês e toque cremoso.</p>
+              <div class="dish-meta"><span class="price">R$ 31,90</span><button class="add">Adicionar ao pedido</button></div>
+            </div>
+          </article>
+          <article class="dish-card">
+            <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=900&q=80" alt="Combo da casa com sushis variados">
+            <div class="dish-body">
+              <h3>Combo da Casa</h3>
+              <p>Seleção equilibrada para compartilhar com os favoritos da Sushique.</p>
+              <div class="dish-meta"><span class="price">R$ 74,90</span><button class="add">Adicionar ao pedido</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell promo">
+        <div class="wave"></div>
+        <div>
+          <p class="kicker">Programação especial</p>
+          <h2>Seu pós-folia com japa é aqui.</h2>
+          <p class="lead">Confira nossa programação especial e aproveite o melhor da culinária japonesa em um ambiente acolhedor, elegante e cheio de sabor.</p>
+          <div class="actions"><a class="button light" href="#programacao">Conferir programação</a></div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=1000&q=82" alt="Hashis pegando sushi em fundo claro">
+      </div>
+    </section>
+
+    <section id="programacao">
+      <div class="wave"></div>
+      <div class="shell event">
+        <img class="event-photo" src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=1000&q=82" alt="Músico tocando saxofone em ambiente intimista">
+        <div>
+          <p class="kicker">Live Sax</p>
+          <h2>Quinta com Live Sax</h2>
+          <p class="lead">O melhor da culinária japonesa ao som de música boa. Uma experiência completa para curtir, jantar e relaxar.</p>
+          <div class="chips">
+            <span class="chip">Quinta-feira</span>
+            <span class="chip">Às 19h</span>
+            <span class="chip">Música ao vivo</span>
+            <span class="chip">Ambiente elegante</span>
+            <span class="chip">Reservas disponíveis</span>
+          </div>
+          <a class="button primary" href="mobile-android.html#reserva">Reservar mesa</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Cardápio em destaque</p>
+            <h2>Escolhas frescas para hoje</h2>
+          </div>
+          <p>Categorias simples, produtos mais pedidos em evidência e preços como placeholder para validação comercial.</p>
+        </div>
+        <div class="menu-layout">
+          <div class="category-list" aria-label="Categorias do cardápio">
+            <button class="category-btn active" data-category="entradas">Entradas</button>
+            <button class="category-btn" data-category="sushis">Sushis</button>
+            <button class="category-btn" data-category="sashimis">Sashimis</button>
+            <button class="category-btn" data-category="pokes">Pokes</button>
+            <button class="category-btn" data-category="combos">Combos</button>
+            <button class="category-btn" data-category="bebidas">Bebidas</button>
+          </div>
+          <div class="menu-panel" id="menuPanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="shell delivery">
+        <div>
+          <p class="kicker">Delivery</p>
+          <h2>Peça seu Sushique sem sair de casa</h2>
+          <p class="lead">Acesse nosso cardápio, escolha seus favoritos e receba tudo fresquinho onde estiver.</p>
+          <div class="actions">
+            <a class="button primary" href="https://wa.me/5500000000000">Pedir pelo WhatsApp</a>
+            <a class="button secondary" href="#cardapio">Ver cardápio online</a>
+          </div>
+        </div>
+        <img class="delivery-photo" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=82" alt="Poke bowl fresco sendo apresentado">
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Experiência</p>
+            <h2>Mais que sushi, uma experiência.</h2>
+          </div>
+          <p>A Sushique une tradição japonesa, ingredientes frescos e uma apresentação sofisticada para transformar cada pedido em um momento especial.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card"><h3>Ingredientes selecionados</h3><p>Pratos preparados com frescor, qualidade e uma curadoria cuidadosa de sabores.</p></article>
+          <article class="experience-card"><h3>Montagem artesanal</h3><p>Cada detalhe pensado para valorizar sabor, textura e apresentação.</p></article>
+          <article class="experience-card"><h3>Ambiente acolhedor</h3><p>Uma experiência leve, elegante e memorável para jantar, reservar ou pedir.</p></article>
+        </div>
+        <div class="reserve-card">
+          <div><strong>Reserve para a próxima quinta.</strong><p>Garanta sua mesa para o Live Sax e receba confirmação pelo WhatsApp.</p></div>
+          <a class="button primary" href="mobile-android.html#reserva">Reservar mesa</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="wave"></div>
+    <div class="shell footer-grid">
+      <div>
+        <div class="footer-brand">Sushique</div>
+        <p>Culinária japonesa fresca, artesanal e sofisticada.</p>
+      </div>
+      <div class="footer-col"><strong>Menu</strong><a href="#cardapio">Cardápio</a><a href="#programacao">Programação</a><a href="#delivery">Delivery</a><a href="mobile-android.html#reserva">Reservas</a></div>
+      <div class="footer-col"><strong>Contato</strong><a href="https://instagram.com/sushique">Instagram</a><a href="https://wa.me/5500000000000">WhatsApp</a><span>Rua das Cerejeiras, 128</span><span>Terça a domingo, 18h às 23h</span></div>
+      <div class="footer-col"><strong>Pedido</strong><a href="#fresquinhos">Conhecer os fresquinhos</a><a href="#cardapio">Ver cardápio</a><a href="widgets.html">Atalhos Android</a></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/5500000000000" aria-label="Pedir pelo WhatsApp">WA</a>
+  <div class="toast" id="toast">Item adicionado ao pedido.</div>
+
+  <script>
+    const menuData = {
+      entradas: [
+        ["Sunomono leve", "Pepino japonês, gergelim e molho agridoce delicado.", "R$ 18,90", ""],
+        ["Guioza artesanal", "Massa fina, recheio suculento e finalização na chapa.", "R$ 24,90", "Mais pedido"],
+        ["Ceviche Sushique", "Salmão, manga, cebola roxa e cítrico fresco.", "R$ 32,90", ""]
+      ],
+      sushis: [
+        ["Niguiri de salmão", "Arroz japonês prensado e salmão fresco.", "R$ 28,90", ""],
+        ["Uramaki fresh", "Cream cheese, salmão, cebolinha e gergelim.", "R$ 33,90", "Mais pedido"],
+        ["Hot Roll Especial", "Crocante por fora, cremoso por dentro.", "R$ 34,90", ""]
+      ],
+      sashimis: [
+        ["Sashimi Salmão", "Cortes limpos e finalização cítrica.", "R$ 42,90", "Mais pedido"],
+        ["Sashimi Duo", "Salmão e peixe branco em apresentação premium.", "R$ 48,90", ""],
+        ["Tataki da casa", "Selado rápido com molho aromático.", "R$ 44,90", ""]
+      ],
+      pokes: [
+        ["Poke Sushique", "Salmão, manga, arroz japonês e castanhas.", "R$ 39,90", "Mais pedido"],
+        ["Poke Tropical", "Salmão, edamame, manga e molho leve.", "R$ 41,90", ""],
+        ["Poke Crispy", "Hot roll em cubos, arroz e molho tarê.", "R$ 37,90", ""]
+      ],
+      combos: [
+        ["Combo Fresh", "Seleção equilibrada para duas pessoas.", "R$ 59,90", "Mais pedido"],
+        ["Combo da Casa", "Favoritos Sushique com hot roll e uramaki.", "R$ 74,90", ""],
+        ["Experiência Live Sax", "Combinado especial para noite de programação.", "R$ 89,90", ""]
+      ],
+      bebidas: [
+        ["Sakê suave", "Dose para harmonizar com salmão e pratos leves.", "R$ 22,90", ""],
+        ["Chá gelado da casa", "Infusão leve com toque cítrico.", "R$ 14,90", ""],
+        ["Água com gás", "Servida com limão siciliano.", "R$ 8,90", ""]
+      ]
+    };
+
+    const menuPanel = document.getElementById("menuPanel");
+    const renderMenu = (category) => {
+      menuPanel.innerHTML = menuData[category].map(([name, desc, price, tag]) => `
+        <div class="menu-row">
+          <div>
+            <strong>${name}</strong>
+            <p>${desc}</p>
+            ${tag ? `<div class="best">${tag}</div>` : ""}
+          </div>
+          <b>${price}</b>
+        </div>
+      `).join("");
+    };
+    renderMenu("entradas");
+    document.querySelectorAll(".category-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".category-btn").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        renderMenu(button.dataset.category);
+      });
+    });
+
+    const toast = document.getElementById("toast");
+    document.querySelectorAll(".add").forEach((button) => {
+      button.addEventListener("click", () => {
+        toast.classList.add("show");
+        window.clearTimeout(window.sushiqueToast);
+        window.sushiqueToast = window.setTimeout(() => toast.classList.remove("show"), 1800);
+      });
+    });
+
+    const mobileMenu = document.querySelector(".mobile-menu");
+    const navLinks = document.querySelector(".nav-links");
+    mobileMenu.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      mobileMenu.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        navLinks.classList.remove("open");
+        mobileMenu.setAttribute("aria-expanded", "false");
+        window.scrollTo({ top: target.offsetTop - 72, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>

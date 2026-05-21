@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sushique | Experiência digital</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F0E8;
+      --surface: #FFF8EF;
+      --surface-strong: #FFFFFF;
+      --caramel: #B8946A;
+      --wine: #7A0019;
+      --brown: #6B4A35;
+      --fg: #2B2522;
+      --muted: #76685E;
+      --border: rgba(107, 74, 53, .18);
+      --shadow: 0 22px 60px rgba(43, 37, 34, .11);
+      --display: "Cormorant Garamond", Georgia, serif;
+      --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --script: "Parisienne", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--fg);
+      font-family: var(--body);
+      background:
+        radial-gradient(circle at 80% 10%, rgba(184,148,106,.20), transparent 34rem),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wave {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .34;
+      background-image:
+        radial-gradient(ellipse at 50% 100%, transparent 39%, rgba(122,0,25,.18) 40%, rgba(122,0,25,.18) 43%, transparent 44%),
+        radial-gradient(ellipse at 50% 0%, transparent 39%, rgba(122,0,25,.10) 40%, rgba(122,0,25,.10) 43%, transparent 44%);
+      background-size: 92px 46px;
+      mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    }
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(245,240,232,.80);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: var(--script);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--wine);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 34px);
+      color: var(--brown);
+      font-size: .88rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+      font-family: var(--body);
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--wine); color: #fff; }
+    .button.ghost { border-color: rgba(122,0,25,.24); color: var(--wine); background: rgba(255,248,239,.62); }
+    main { overflow: hidden; }
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      align-items: center;
+      padding: clamp(44px, 8vw, 96px) 0;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr);
+      gap: clamp(34px, 6vw, 76px);
+      align-items: center;
+    }
+    .kicker {
+      color: var(--wine);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .74rem;
+      font-weight: 800;
+      margin: 0 0 16px;
+    }
+    h1, h2, h3 { font-family: var(--display); margin: 0; line-height: .96; letter-spacing: 0; }
+    h1 { font-size: clamp(3.7rem, 8vw, 7.6rem); font-weight: 600; max-width: 760px; }
+    h2 { font-size: clamp(2.5rem, 5vw, 4.8rem); font-weight: 600; }
+    h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); font-weight: 600; }
+    p { color: var(--muted); line-height: 1.75; margin: 0; }
+    .lead { font-size: clamp(1.02rem, 1.8vw, 1.22rem); margin-top: 24px; max-width: 600px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+    .hero-photo {
+      min-height: 640px;
+      border-radius: 34px;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(43,37,34,0) 45%, rgba(43,37,34,.32)),
+        url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1300&q=82") center / cover;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(255,248,239,.58);
+      border-radius: 26px;
+    }
+    .hero-note {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: end;
+      color: #fff;
+    }
+    .hero-note strong { font-family: var(--display); font-size: 2rem; font-weight: 600; }
+    .hero-note span { color: rgba(255,255,255,.82); font-size: .9rem; }
+    section { padding: clamp(70px, 9vw, 128px) 0; position: relative; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+    .section-head p { max-width: 620px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .dish-card {
+      background: rgba(255,248,239,.86);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(43,37,34,.07);
+    }
+    .dish-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .dish-card div { padding: 22px; }
+    .dish-card h3 { font-size: 1.85rem; margin-bottom: 8px; }
+    .dish-card p { min-height: 76px; }
+    .small-link {
+      margin-top: 16px;
+      display: inline-flex;
+      color: var(--wine);
+      font-weight: 800;
+      font-size: .9rem;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      font-family: var(--body);
+    }
+    .promo {
+      background: var(--wine);
+      color: #fff;
+      border-radius: 34px;
+      padding: clamp(28px, 5vw, 58px);
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 38px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .promo p { color: rgba(255,255,255,.78); }
+    .promo .kicker { color: var(--caramel); }
+    .promo img, .event-photo, .delivery-photo {
+      width: 100%;
+      border-radius: 26px;
+      object-fit: cover;
+      box-shadow: 0 16px 44px rgba(0,0,0,.18);
+    }
+    .promo img { height: 430px; }
+    .event {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: clamp(30px, 6vw, 70px);
+      align-items: center;
+    }
+    .event-photo {
+      height: 560px;
+      background: var(--brown);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 32px;
+    }
+    .chip {
+      padding: 10px 14px;
+      border: 1px solid rgba(122,0,25,.18);
+      border-radius: 999px;
+      color: var(--brown);
+      background: rgba(255,248,239,.72);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 26px;
+    }
+    .category-list, .menu-panel, .experience-card {
+      background: rgba(255,248,239,.84);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+    }
+    .category-list { padding: 14px; display: grid; gap: 8px; }
+    .category-btn {
+      border: 0;
+      background: transparent;
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: left;
+      font: 700 1rem var(--body);
+      color: var(--brown);
+      cursor: pointer;
+    }
+    .category-btn.active { background: var(--wine); color: #fff; }
+    .menu-panel { padding: clamp(20px, 4vw, 34px); }
+    .menu-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-row:last-child { border-bottom: 0; }
+    .menu-row strong { font-family: var(--display); font-size: 1.65rem; font-weight: 600; }
+    .menu-row b { color: var(--wine); font-variant-numeric: tabular-nums; }
+    .delivery {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(30px, 6vw, 70px);
+      align-items: center;
+    }
+    .delivery-photo { height: 520px; }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .experience-card { padding: 28px; }
+    .experience-card h3 { font-size: 1.8rem; margin-bottom: 10px; }
+    footer {
+      background: #2A1713;
+      color: #fff;
+      padding: 70px 0 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    footer p, footer a { color: rgba(255,255,255,.72); }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 36px;
+      position: relative;
+    }
+    .footer-brand { font-family: var(--script); font-size: 3.4rem; color: #fff; }
+    .footer-col { display: grid; gap: 12px; align-content: start; }
+    .footer-col strong { color: #fff; margin-bottom: 8px; }
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #1FAF61;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 16px 34px rgba(31,175,97,.30);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, 24px);
+      background: var(--fg);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 30;
+      font-weight: 700;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .promo, .event, .delivery, .menu-layout { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-photo, .event-photo, .delivery-photo { min-height: 420px; height: 420px; }
+      .cards, .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 24px, 1120px); }
+      .nav { min-height: 68px; }
+      .button { width: 100%; }
+      .hero-actions { width: 100%; }
+      .section-head { display: grid; }
+      .cards, .experience-grid, .footer-grid { grid-template-columns: 1fr; }
+      .dish-card img { height: 190px; }
+      .promo img, .hero-photo, .event-photo, .delivery-photo { height: 360px; min-height: 360px; }
+      .hero-note { grid-template-columns: 1fr; }
+      .category-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-btn { padding: 13px; font-size: .88rem; text-align: center; }
+      .whatsapp { width: 56px; height: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell nav" aria-label="Navegação principal">
+      <a class="brand" href="landing.html">Sushique</a>
+      <div class="nav-links">
+        <a href="landing.html#inicio">Início</a>
+        <a href="landing.html#cardapio">Cardápio</a>
+        <a href="landing.html#fresquinhos">Fresquinhos</a>
+        <a href="landing.html#programacao">Programação</a>
+        <a href="landing.html#delivery">Delivery</a>
+        <a href="landing.html#contato">Contato</a>
+      </div>
+      <a class="button primary" href="landing.html#programacao">Reservar mesa</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wave"></div>
+      <div class="shell hero-grid">
+        <div>
+          <p class="kicker">Culinária japonesa artesanal</p>
+          <h1>Uma experiência digital leve, fresca e sofisticada.</h1>
+          <p class="lead">Conheça a Sushique pelo site, faça pedidos pelo app Android e acesse atalhos rápidos para cardápio, reservas e programação.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="landing.html">Conhecer o site</a>
+            <a class="button ghost" href="mobile-android.html">Abrir app Android</a>
+            <a class="button ghost" href="widgets.html">Atalhos Android</a>
+          </div>
+        </div>
+        <div class="hero-photo" aria-label="Fotografia gastronômica de sushi">
+          <div class="hero-note">
+            <div>
+              <strong>Sushi fresco, leve e cheio de sabor.</strong><br>
+              <span>Direção visual bege, bordô e artesanal.</span>
+            </div>
+            <a class="button primary" href="landing.html#cardapio">Cardápio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
